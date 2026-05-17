@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Gift</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+
+    background-image: url('backgroud1.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: background-image 1s ease-in-out;
+}
+
+/* =========================
+   LOADING SCREEN
+========================= */
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.35);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+}
+
+.envelope {
+    width: 180px;
+    margin-bottom: 25px;
+
+    animation: float 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.5));
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(-2deg);
+    }
+
+    75% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+}
+
+.loading-text {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px black;
+}
+
+.dots {
+    display: flex;
+    margin-top: 45px;
+    gap: 8px;
+}
+
+.dots span {
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+
+    animation: wave 1s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes wave {
+
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* =========================
+   PASSWORD BOX
+========================= */
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: none;
+}
+
+.password-area {
+    position: relative;
+    width: 520px;
+}
+
+.password-image {
+    width: 100%;
+    display: block;
+}
+
+/* TITLE TEXT */
+
+.title-text {
+    position: absolute;
+    top: -75px;
+    width: 100%;
+    text-align: center;
+
+    color: white;
+    text-shadow: 0 0 10px black;
+}
+
+.title-text h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.title-text p {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+/* NUMBER DISPLAYS */
+
+.number {
+    position: absolute;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px black;
+}
+
+/* NUMBER POSITIONS */
+
+.num1 {
+    top: 280px;
+    left: 157px;
+}
+
+.num2 {
+    top: 280px;
+    left: 223px;
+}
+
+.num3 {
+    top: 280px;
+    left: 284px;
+}
+
+.num4 {
+    top: 280px;
+    left: 348px;
+}
+
+/* INVISIBLE BUTTONS */
+
+.plus-btn,
+.minus-btn {
+    position: absolute;
+    width: 33px;
+    height: 25px;
+
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+
+    color: transparent;
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* PLUS POSITIONS */
+
+.plus1 { top: 250px; left: 145px; }
+.plus2 { top: 250px; left: 210px; }
+.plus3 { top: 250px; left: 275px; }
+.plus4 { top: 250px; left: 340px; }
+
+/* MINUS POSITIONS */
+
+.minus1 { top: 310px; left: 145px; }
+.minus2 { top: 310px; left: 210px; }
+.minus3 { top: 310px; left: 275px; }
+.minus4 { top: 310px; left: 340px; }
+
+/* ENTER BUTTON */
+
+.enter-btn {
+    position: absolute;
+    bottom: 131px;
+    left: 210px;
+
+    width: 110px;
+    height: 34px;
+
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+
+    color: transparent;
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* SHAKE */
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+
+    0% { transform: translate(-50%, -50%) translateX(0); }
+
+    25% { transform: translate(-50%, -50%) translateX(-10px); }
+
+    50% { transform: translate(-50%, -50%) translateX(10px); }
+
+    75% { transform: translate(-50%, -50%) translateX(-10px); }
+
+    100% { transform: translate(-50%, -50%) translateX(0); }
+}
+
+/* ERROR */
+
+#error {
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    margin-top: 10px;
+    text-shadow: 0 0 5px black;
+}
+
+/* =========================
+   LETTER PAPER
+========================= */
+
+#content {
+    display: none;
+}
+
+/* CARTOONY PAPER */
+
+.letter-paper {
+    position: absolute;
+    top: 50%;
+    right: 220px;
+    transform: translateY(-50%);
+
+    width: 700px;
+    height: 500px;
+
+    background: #fffaf0;
+
+    border-radius: 25px;
+
+    border: 5px solid #ffd6e7;
+
+    box-shadow:
+    0 0 30px rgba(0,0,0,0.4),
+    inset 0 0 20px rgba(255,192,203,0.2);
+
+    padding: 35px;
+
+    overflow-y: auto;
+
+    opacity: 0;
+
+    transition: opacity 1.5s ease;
+
+    animation: paperFloat 5s ease-in-out infinite;
+}
+
+/* SHOW PAPER */
+
+.letter-paper.show {
+    opacity: 1;
+}
+
+/* PAPER FLOAT */
+
+@keyframes paperFloat {
+
+    0% {
+        transform: translateY(-50%) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-53%) rotate(1deg);
+    }
+
+    100% {
+        transform: translateY(-50%) rotate(-1deg);
+    }
+}
+
+/* LETTER TEXT */
+
+.paper-text {
+    font-size: 22px;
+    line-height: 1.9;
+
+    color: #444;
+
+    white-space: pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+
+    <img src="logo1.png" class="envelope">
+
+    <div class="loading-text">
+        Loading your page...
+    </div>
+
+    <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+<!-- PASSWORD BOX -->
+<div class="container" id="box">
+
+    <div class="password-area">
+
+        <!-- TITLE -->
+        <div class="title-text">
+            <h1>For Your Eyes Only</h1>
+            <p>Enter your favorite number</p>
+        </div>
+
+        <img src="passwordlogo.png" class="password-image">
+
+        <!-- NUMBERS -->
+        <div class="number num1" id="num1">0</div>
+        <div class="number num2" id="num2">0</div>
+        <div class="number num3" id="num3">0</div>
+        <div class="number num4" id="num4">0</div>
+
+        <!-- PLUS BUTTONS -->
+        <button class="plus-btn plus1" onclick="changeNum(1, 1)">+</button>
+        <button class="plus-btn plus2" onclick="changeNum(2, 1)">+</button>
+        <button class="plus-btn plus3" onclick="changeNum(3, 1)">+</button>
+        <button class="plus-btn plus4" onclick="changeNum(4, 1)">+</button>
+
+        <!-- MINUS BUTTONS -->
+        <button class="minus-btn minus1" onclick="changeNum(1, -1)">−</button>
+        <button class="minus-btn minus2" onclick="changeNum(2, -1)">−</button>
+        <button class="minus-btn minus3" onclick="changeNum(3, -1)">−</button>
+        <button class="minus-btn minus4" onclick="changeNum(4, -1)">−</button>
+
+        <!-- ENTER -->
+        <button class="enter-btn" onclick="checkPassword()">ENTER</button>
+
+    </div>
+
+    <p id="error"></p>
+
+</div>
+
+<!-- LETTER AREA -->
+<div id="content">
+
+    <div class="letter-paper show">
+
+        <div class="paper-text" id="typingText"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+setTimeout(() => {
+
+    document.getElementById("loadingScreen").style.display = "none";
+
+    document.getElementById("box").style.display = "block";
+
+}, 5000);
+
+let numbers = [0,0,0,0];
+
+function changeNum(index, value) {
+
+    numbers[index - 1] += value;
+
+    if (numbers[index - 1] > 9) {
+        numbers[index - 1] = 0;
+    }
+
+    if (numbers[index - 1] < 0) {
+        numbers[index - 1] = 9;
+    }
+
+    document.getElementById("num" + index).innerText = numbers[index - 1];
+}
+
+/* LETTER TEXT */
+
+const letter = `Happy Birthday Babyyy,
+I know po na gustong gusto mo nakaka receive ng letter at dahil birthday mo, hindi ako basta gagawa lang ng letter at ibibigay sayo — I want to make it memorable for us kasi first time ko lang din po gumawa ng ganto. I tried my best doing this and sana po ay ma-appreciate at magustuhan mo.
+
+Unexpected din to para sakin, hindi ko alam na kaya ko palang mag effort ng ganto para sa taong mahal ko. Naglaan po talaga ako dito ng oras at ito rin yung dahilan kung bakit madalas po ako hindi makapag reply agad sayo.
+
+Andami kong gustong sabihin pero sa totoo lang, kulang ang mga salita para ipaliwanag kung gaano kita kamahal at kung gaano ako kasaya na dumating ka sa buhay ko. Dahil sa dami ng taong nakilala ko, ikaw yung taong hindi ko inasahang magiging pahinga ko. Sa mga araw na magulo yung isip ko, ikaw yung katahimikang hinahanap ko. Salamat kasi naging tahanan ka ng puso ko. Salamat dahil kahit may mga pagkakataong nagiging mahina ako, hindi mo ako hinahayaang sumuko. Salamat dahil naniwala ka sa akin kahit minsan ako mismo hindi ko kayang paniwalaan yung sarili ko.
+
+At gusto kong malaman mo na proud ako sa’yo. Proud ako sa lahat ng ginagawa mo, sa lahat ng pinagdaanan mo, sa kung gaano ka katatag kahit hindi madali ang buhay. Gusto kong malaman mo na kung may problema ka, may kailangan ka, gusto mo ng kausap — andito po ako palagi at hindi ako aalis.
+
+Lagi kitang pinagdadasal na lord wag niyo po siyang pababayaan pati po yung pamilya niya, dahil alam kong tutuparin niya to, tulad nung pag tupad niya sa sinabi ko na sana kung magmamahal ulit ako — yung babae sana na mamahalin din ako, yung totoong ako, hindi ako lolokohin, hindi magsisinungaling sakin, at tinupad niya nga dahil binigay ka niya saakin. Kaya nangangako ako, na hinding hindi kita kailanman iiwan, na sa tamang panahon ikaw din ang babaeng ihaharap ko sa panginoon.
+
+— Jerwinnnn 🙊`;
+
+function typeLetter() {
+
+    let i = 0;
+    let speed = 25;
+
+    function typing() {
+
+        if (i < letter.length) {
+
+            document.getElementById("typingText").innerHTML += letter.charAt(i);
+
+            i++;
+
+            setTimeout(typing, speed);
+        }
+    }
+
+    typing();
+}
+
+function checkPassword() {
+
+    let pass = numbers.join("");
+
+    if (pass === "1824") {
+
+        document.getElementById("box").style.display = "none";
+
+        document.body.style.backgroundImage = "url('background2.png')";
+
+        document.getElementById("content").style.display = "block";
+
+        setTimeout(() => {
+
+            document.querySelector(".letter-paper").classList.add("show");
+
+            typeLetter();
+
+        }, 300);
+
+    }
+
+    else {
+
+        document.getElementById("error").innerText = "Wrong password 💔";
+
+        let box = document.getElementById("box");
+
+        box.classList.add("shake");
+
+        setTimeout(() => {
+
+            box.classList.remove("shake");
+
+        }, 400);
+
+    }
+}
+
+</script>
+
+</body>
+</html>
